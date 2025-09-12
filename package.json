@@ -1,0 +1,70 @@
+{
+  "name": "ncat",
+  "version": "1.0.0",
+  "description": "Каталог товаров",
+  "main": "main.js",
+  "scripts": {
+    "start": "npx electron .",
+    "dev": "npx electron .",
+    "build": "npx electron-builder",
+    "dist": "npx electron-builder",
+    "build-portable": "npx electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.yourcompany.ncat",
+    "productName": "Каталог товаров",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "css/**/*",
+      "js/**/*",
+      "data/**/*",
+      "assets/**/*"
+    ],
+    "asarUnpack": [
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "dir"
+        }
+      ],
+      "icon": "./assets/icons/favicon.ico"
+    },
+    "portable": {
+      "artifactName": "${productName}-Портативная-версия.${ext}",
+      "unicode": true,
+      "warningsAsErrors": false
+    },
+    "nsis": {
+      "artifactName": "${productName}-Установщик.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "./assets/icons/favicon.ico",
+      "uninstallerIcon": "./assets/icons/favicon.ico",
+      "installerHeaderIcon": "./assets/icons/favicon.ico"
+    }
+  },
+  "dependencies": {
+    "swiper": "^11.2.10",
+    "three": "^0.160.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^25.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}
